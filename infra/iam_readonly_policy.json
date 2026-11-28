@@ -1,0 +1,51 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "CloudAgentRadarStrictReadOnlyDiscovery",
+      "Effect": "Allow",
+      "Action": [
+        "iam:ListRoles",
+        "iam:ListAttachedRolePolicies",
+        "iam:ListRolePolicies",
+        "iam:GetRolePolicy",
+        "iam:GetPolicy",
+        "iam:GetPolicyVersion",
+        "lambda:ListFunctions",
+        "lambda:GetFunction",
+        "s3:ListAllMyBuckets",
+        "s3:GetBucketTagging",
+        "s3:GetEncryptionConfiguration",
+        "s3:GetBucketPublicAccessBlock",
+        "secretsmanager:ListSecrets",
+        "dynamodb:ListTables",
+        "bedrock:ListFoundationModels",
+        "bedrock:ListAgents",
+        "bedrock:GetAgent",
+        "bedrock:ListKnowledgeBases",
+        "sagemaker:ListEndpoints",
+        "cloudtrail:DescribeTrails",
+        "cloudtrail:LookupEvents"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "ListCloudTrailLogPrefixes",
+      "Effect": "Allow",
+      "Action": "s3:ListBucket",
+      "Resource": "arn:aws:s3:::*",
+      "Condition": {
+        "StringLike": { "s3:prefix": ["AWSLogs/*", "*/AWSLogs/*"] }
+      }
+    },
+    {
+      "Sid": "ReadCloudTrailLogObjects",
+      "Effect": "Allow",
+      "Action": "s3:GetObject",
+      "Resource": [
+        "arn:aws:s3:::*/AWSLogs/*/CloudTrail/*.json.gz",
+        "arn:aws:s3:::*/*/AWSLogs/*/CloudTrail/*.json.gz"
+      ]
+    }
+  ]
+}

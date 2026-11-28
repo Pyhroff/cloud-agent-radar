@@ -1,0 +1,5 @@
+# Cloud Agent Radar — Python Dependencies
+# Install inside backend\.venv with:
+#   uv pip install --python backend\.venv\Scripts\python.exe -r requirements.txt
+# (or: pip install -r requirements.txt)
+-r backend/requirements.txt
