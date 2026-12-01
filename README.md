@@ -211,3 +211,7 @@ The lab deliberately includes an uninstrumented IAM read and an incident agent w
 ![Unified comparison dashboard](docs/dashboard-overview.png)
 
 ![Evidence drawer with request-ID join and risk math](docs/evidence-drawer.png)
+
+## License
+
+[MIT](LICENSE)
